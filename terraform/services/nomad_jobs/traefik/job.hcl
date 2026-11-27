@@ -48,11 +48,11 @@ job "traefik" {
       driver = "docker"
 
       config {
-        image        = "traefik:3.6.6"
+        image        = "traefik:3.7.19"
         network_mode = "host"
         volumes = [
-          "/mnt/traefik:/etc/traefik",
-          "/mnt/certs:/etc/traefik/certs:ro",
+          "/mnt/volumes/traefik:/etc/traefik",
+          "/mnt/volumes/certs:/etc/traefik/certs:ro",
           "local/traefik.yaml:/etc/traefik/traefik.yaml",
           "local/dynamic.yaml:/etc/traefik/dynamic/dynamic.yaml"
         ]

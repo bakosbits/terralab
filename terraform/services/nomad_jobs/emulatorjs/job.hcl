@@ -65,8 +65,8 @@ job "emulatorjs" {
         image = "linuxserver/emulatorjs:1.9.2"
         ports = ["http", "admin"]
         volumes = [
-          "/mnt/emulatorjs/config:/config",
-          "/mnt/emulatorjs/data:/data"
+          "/mnt/volumes/emulatorjs/config:/config",
+          "/mnt/volumes/emulatorjs/data:/data"
         ]
       }
 

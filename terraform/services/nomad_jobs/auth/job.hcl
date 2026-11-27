@@ -27,6 +27,7 @@ job "auth" {
         "traefik.http.middlewares.auth.forwardauth.address=http://auth.${consul_tld}:4181/",
         "traefik.http.middlewares.auth.forwardauth.trustForwardHeader=true",
         "traefik.http.middlewares.auth.forwardauth.authResponseHeaders=X-Forwarded-User X-Forwarded-email",
+        "traefik.http.middlewares.auth.forwardauth.maxResponseBodySize=1048576",
         "traefik.http.routers.auth.middlewares=auth",
       ]
 

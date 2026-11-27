@@ -40,9 +40,9 @@ job "mosquitto" {
         volumes = [
           "secrets/password.txt:/mosquitto/config/password.txt",
           "local/mosquitto.conf:/mosquitto/config/mosquitto.conf",
-          "/mnt/mosquitto/config:/mosquitto/config",
-          "/mnt/mosquitto/data:/mosquitto/data",
-          "/mnt/mosquitto/log:/mosquitto/log",
+          "/mnt/volumes/mosquitto/config:/mosquitto/config",
+          "/mnt/volumes/mosquitto/data:/mosquitto/data",
+          "/mnt/volumes/mosquitto/log:/mosquitto/log",
         ]
       }
 

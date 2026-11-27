@@ -41,7 +41,7 @@ job "grafana" {
         image = "grafana/grafana-oss:11.1.3"
         ports = ["http"]
         volumes = [
-          "/mnt/grafana:/var/lib/grafana"
+          "/mnt/volumes/grafana:/var/lib/grafana"
         ]
       }
 

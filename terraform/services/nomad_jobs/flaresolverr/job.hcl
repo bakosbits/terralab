@@ -35,8 +35,8 @@ job "flaresolverr" {
         image = "flaresolverr/flaresolverr:v3.4.6"
         ports = ["http"]
         volumes = [
-          "/mnt/flaresolverr:/config",
-          "/mnt/meddia:/data"
+          "/mnt/volumes/flaresolverr:/config",
+          "/mnt/volumes/media:/data"
         ]
       }
 

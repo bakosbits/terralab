@@ -42,7 +42,7 @@ job "privatebin" {
         image = "privatebin/fs:edge"
         ports = ["http"]
         volumes = [
-          "/mnt/privatebin:/config"
+          "/mnt/volumes/privatebin:/config"
         ]
       }
 

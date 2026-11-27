@@ -48,7 +48,7 @@ job "gitea" {
         image = "gitea/gitea:1.25.4"
         ports = ["http"]
         volumes = [
-          "/mnt/gitea:/data"
+          "/mnt/volumes/gitea:/data"
         ]
       }
 

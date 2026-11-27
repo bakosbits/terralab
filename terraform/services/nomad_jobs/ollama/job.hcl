@@ -36,7 +36,7 @@ job "ollama" {
         image = "ollama/ollama:latest"
         ports = ["http"]
         volumes = [
-          "/mnt/ollama:/root/.ollama",
+          "/mnt/volumes/ollama:/root/.ollama",
         ]
       }
 

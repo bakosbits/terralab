@@ -40,7 +40,7 @@ job "wikijs" {
         image = "linuxserver/wikijs:2.5.303"
         ports = ["http"]
         volumes = [
-          "/mnt/wikijs:/config"
+          "/mnt/volumes/wikijs:/config"
         ]
       }
 

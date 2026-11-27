@@ -40,7 +40,7 @@ job "n8n" {
         image = "docker.n8n.io/n8nio/n8n:latest"
         ports = ["http"]
         volumes = [
-          "/mnt/n8n:/home/node/.n8n"
+          "/mnt/volumes/n8n:/home/node/.n8n"
         ]
       }
 

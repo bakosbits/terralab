@@ -42,7 +42,7 @@ job "code-server" {
         image = "linuxserver/code-server:latest"
         ports = ["http"]
         volumes = [
-          "/mnt/code_server:/config",
+          "/mnt/volumes/code_server:/config",
 
         ]
       }

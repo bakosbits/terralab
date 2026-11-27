@@ -46,11 +46,11 @@ job "hass" {
           "local/configuration.yaml:/config/configuration.yaml",
           "local/customize.yaml:/config/customize.yaml",
           "local/google_assistant.yaml:/config/google_assistant.yaml",
-          "local/media_players.yaml:/config/media_players.yaml",          
+          "local/media_players.yaml:/config/media_players.yaml",
           "local/secrets.yaml:/config/secrets.yaml",
           "local/scripts.yaml:/config/scripts.yaml",
           "local/service_account.json:/config/service_account.json",
-          "/mnt/hass:/config"
+          "/mnt/volumes/hass:/config"
         ]
       }
 

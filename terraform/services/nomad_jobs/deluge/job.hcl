@@ -25,14 +25,14 @@ job "deluge" {
     }
 
     volume "deluge" {
-      type            = "${storage_type}"
+      type            = storage_type
       source          = "deluge"
       attachment_mode = "file-system"
       access_mode     = "single-node-writer"
     }
 
     volume "downloads" {
-      type            = "${storage_type}"
+      type            = storage_type
       source          = "downloads"
       attachment_mode = "file-system"
       access_mode     = "single-node-writer"

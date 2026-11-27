@@ -25,7 +25,7 @@ job "unifi" {
         "traefik.http.routers.unifi.entrypoints=websecure",
         "traefik.http.services.unifi.loadbalancer.server.scheme=https",
         "traefik.http.services.unifi.loadbalancer.server.port=$${NOMAD_HOST_PORT_http}",
-        "traefik.http.routers.unifi.middlewares=auth",        
+        "traefik.http.routers.unifi.middlewares=auth",
       ]
 
       check {
@@ -44,7 +44,7 @@ job "unifi" {
         image        = "linuxserver/unifi-network-application:10.0.162"
         ports        = ["http"]
         volumes = [
-          "/mnt/unifi:/config",
+          "/mnt/volumes/unifi:/config",
         ]
       }
 

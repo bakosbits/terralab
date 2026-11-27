@@ -39,8 +39,8 @@ job "jellyfin" {
         image = "linuxserver/jellyfin:10.11.6"
         ports = ["http"]
         volumes = [
-          "/mnt/jellyfin:/config",
-          "/mnt/media:/data"
+          "/mnt/volumes/jellyfin:/config",
+          "/mnt/volumes/media:/data"
         ]
       }
 

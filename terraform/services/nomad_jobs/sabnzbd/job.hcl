@@ -41,8 +41,8 @@ job "sabnzbd" {
         image = "linuxserver/sabnzbd:4.3.2"
         ports = ["http"]
         volumes = [
-          "/mnt/sabnzbd:/config",
-          "/mnt/media/downloads:/downloads"
+          "/mnt/volumes/sabnzbd:/config",
+          "/mnt/volumes/media/downloads:/downloads"
         ]
       }
 

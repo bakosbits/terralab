@@ -44,8 +44,8 @@ job "transmission" {
         image = "linuxserver/transmission:4.1.0"
         ports = ["http"]
         volumes = [
-          "/mnt/transmission:/config",
-          "/mnt/media/downloads:/downloads"
+          "/mnt/volumes/transmission:/config",
+          "/mnt/volumes/media/downloads:/downloads"
         ]
       }
 

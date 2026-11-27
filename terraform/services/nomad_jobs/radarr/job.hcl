@@ -41,9 +41,9 @@ job "radarr" {
         image = "linuxserver/radarr:6.0.4"
         ports = ["http"]
         volumes = [
-          "/mnt/radarr:/config",
-          "/mnt/media/movies:/data",
-          "/mnt/media/downloads:/downloads"
+          "/mnt/volumes/radarr:/config",
+          "/mnt/volumes/media/movies:/data",
+          "/mnt/volumes/media/downloads:/downloads"
         ]
       }
 

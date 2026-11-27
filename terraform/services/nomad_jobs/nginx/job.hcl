@@ -36,7 +36,7 @@ job "nginx" {
         image = "linuxserver/nginx:latest"
         ports = ["http"]
         volumes = [
-          "/mnt/volumes/nginx/config:/config",
+          "/mnt/volumes/volumes/nginx/config:/config",
         ]
       }
 

@@ -41,8 +41,8 @@ job "influxdb" {
         image = "influxdb:2.7.8-alpine"
         ports = ["http"]
         volumes = [
-          "/mnt/influxdb:/var/lib/influxdb2",
-          "/mnt/influxdb/config:/etc/influxdb2"
+          "/mnt/volumes/influxdb:/var/lib/influxdb2",
+          "/mnt/volumes/influxdb/config:/etc/influxdb2"
         ]
       }
 

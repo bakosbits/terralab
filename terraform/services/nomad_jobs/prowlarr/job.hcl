@@ -41,8 +41,8 @@ job "prowlarr" {
         image = "linuxserver/prowlarr:2.3.0"
         ports = ["http"]
         volumes = [
-          "/mnt/prowlarr:/config",
-          "/mnt/media:/data"
+          "/mnt/volumes/prowlarr:/config",
+          "/mnt/volumes/media:/data"
         ]
       }
 

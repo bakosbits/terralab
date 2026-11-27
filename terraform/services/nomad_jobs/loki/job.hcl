@@ -31,7 +31,7 @@ job "loki" {
         ports = ["http"]
         args  = ["-config.file=/local/loki-config.yaml"]
         volumes = [
-          "/mnt/loki:/loki"
+          "/mnt/volumes/loki:/loki"
         ]
       }
 

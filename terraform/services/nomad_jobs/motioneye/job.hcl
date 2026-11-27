@@ -14,9 +14,9 @@ job "motioneye" {
     }
 
     network {
-      port "http" { 
+      port "http" {
         static = 80
-        to     = 8765 
+        to     = 8765
       }
     }
 
@@ -47,8 +47,8 @@ job "motioneye" {
         ports      = ["http"]
         volumes = [
           "/etc/localtime:/etc/localtime:ro",
-          "/mnt/motioneye/shared:/shared",
-          "/mnt/motioneye/etc:/etc/motioneye"
+          "/mnt/volumes/motioneye/shared:/shared",
+          "/mnt/volumes/motioneye/etc:/etc/motioneye"
         ]
       }
 

@@ -41,7 +41,7 @@ job "open-webui" {
         image = "ghcr.io/open-webui/open-webui:main"
         ports = ["http"]
         volumes = [
-          "/mnt/open-webui:/app/backend/data",
+          "/mnt/volumes/open-webui:/app/backend/data",
         ]
       }
 

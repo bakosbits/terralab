@@ -42,7 +42,7 @@ job "matter" {
         image = "ghcr.io/home-assistant-libs/python-matter-server:stable"
         ports = ["websocket"]
         volumes = [
-          "/mnt/matter:/data"
+          "/mnt/volumes/matter:/data"
         ]
       }
 

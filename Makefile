@@ -56,6 +56,10 @@ plan-cluster:##..........Create a terraform execution plan for the cluster
 deploy-cluster:##.........Execute a terraform plan for the cluster
 	cd terraform/cluster && terraform apply --auto-approve
 
+.PHONY: destroy-cluster
+destroy-services:##......Destroy the cluser
+	cd terraform/cluster && terraform destroy --auto-approve		
+
 .PHONY: plan-services
 plan-services:##.........Create a terraform execution plan for the services
 	cd terraform/services && terraform plan
@@ -64,12 +68,22 @@ plan-services:##.........Create a terraform execution plan for the services
 deploy-services:##........Deploy all Nomad job groups sequentially
 	cd terraform/services && terraform apply --auto-approve
 
-.PHONY: build-%
-build-%:##...............Build an image with packer
-	cd packer/$* && packer build -var-file=../var.packer.pkrvars.hcl .
+.PHONY: destroy-services
+destroy-services:##......Destroy all Nomad services managed by Terraform
+	cd terraform/services && terraform destroy --auto-approve	
 
-.PHONY: build-all
-build-all:##.............Build all images with packer
-	cd packer/base && packer build -var-file=../var.packer.pkrvars.hcl . && \
-	cd ../manager && packer build -var-file=../var.packer.pkrvars.hcl . && \
-	cd ../worker && packer build -var-file=../var.packer.pkrvars.hcl .
+.PHONY: build-base-%
+build-base-%:##..........Build the base image (build-base-debian | build-base-ubuntu)
+	cd packer/$*-base && packer build -var-file=../var.$*.pkrvars.hcl .
+
+.PHONY: build-manager-%
+build-manager-%:##.......Build the manager image (build-manager-debian | -ubuntu)
+	cd packer/manager && packer build -var-file=../var.$*.pkrvars.hcl .
+
+.PHONY: build-worker-%
+build-worker-%:##........Build the worker image (build-worker-debian | -ubuntu)
+	cd packer/worker && packer build -var-file=../var.$*.pkrvars.hcl .
+
+.PHONY: build-all-%
+build-all-%:##...........Build base, manager and worker in order (build-all-debian | -ubuntu)
+	$(MAKE) build-base-$* build-manager-$* build-worker-$*

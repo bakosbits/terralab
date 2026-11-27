@@ -35,8 +35,8 @@ job "samba" {
         image = "dockurr/samba"
         ports = ["http"]
         volumes = [
-          "/mnt/projects:/storage/projects",
-          "/mnt/volumes/media:/storage/media"
+          "/mnt/volumes/projects:/storage/projects",
+          "/mnt/volumes/volumes/media:/storage/media"
         ]
       }
 

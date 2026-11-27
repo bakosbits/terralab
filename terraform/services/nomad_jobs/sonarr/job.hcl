@@ -41,8 +41,8 @@ job "sonarr" {
         image = "linuxserver/sonarr:4.0.14"
         ports = ["http"]
         volumes = [
-          "/mnt/sonarr:/config",
-          "/mnt/media:/data"
+          "/mnt/volumes/sonarr:/config",
+          "/mnt/volumes/media:/data"
         ]
       }
 

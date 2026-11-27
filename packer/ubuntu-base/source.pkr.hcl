@@ -9,7 +9,7 @@ source "proxmox-iso" "base" {
 
   vm_id                = 9000
   vm_name              = "base-tpl"
-  template_description = "Base VM template"
+  template_description = "base VM template"
 
   os              = var.env.os
   cpu_type        = var.env.cpu_type
@@ -54,21 +54,18 @@ source "proxmox-iso" "base" {
   http_port_min  = 8200
   http_port_max  = 8200
 
-  # UEFI/GRUB: move to "Install" (text, 2nd entry), edit it, append preseed to
-  # the linux line, then F10. The text entry has no gfxpayload line so the
-  # cursor lands directly on linux after pressing e — no <down> needed.
+  # UEFI/GRUB: open a GRUB command line ('c') and boot the casper kernel with
+  # autoinstall, pointing the nocloud-net datasource at Packer's HTTP server.
   boot_wait = "5s"
   boot_command = [
     "<wait5>",
     "c",
     "<wait>",
-    "linux /install.amd/vmlinuz auto=true url=http://{{ .HTTPIP }}:{{ .HTTPPort }}/preseed.cfg priority=critical netcfg/choose_interface=auto --- ",
-    "<enter>",
-    "initrd /install.amd/initrd.gz",
-    "<enter>",
-    "boot",
-    "<enter>"
+    "linux /casper/vmlinuz quiet autoinstall 'ds=nocloud-net;s=http://{{ .HTTPIP }}:{{ .HTTPPort }}/' ---<enter>",
+    "initrd /casper/initrd<enter>",
+    "boot<enter>"
   ]
+
   ssh_username = var.env.ssh_username
   ssh_password = var.env.ssh_password
   ssh_timeout  = "20m"

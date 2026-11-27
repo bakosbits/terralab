@@ -40,8 +40,8 @@ job "plex" {
         image        = "plexinc/pms-docker:latest"
         network_mode = "host"
         volumes = [
-          "/mnt/plex:/config",
-          "/mnt/media:/data"
+          "/mnt/volumes/plex:/config",
+          "/mnt/volumes/media:/data"
         ]
       }
 

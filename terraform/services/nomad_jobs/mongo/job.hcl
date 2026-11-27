@@ -37,7 +37,7 @@ job "mongo" {
         image        = "mongo:8.0.14"
         volumes = [
           "local/init-mongo.sh:/docker-entrypoint-initdb.d/init-mongo.sh:ro",
-          "/mnt/mongo:/data/db"
+          "/mnt/volumes/mongo:/data/db"
         ]
       }
 

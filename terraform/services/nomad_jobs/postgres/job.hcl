@@ -45,7 +45,7 @@ job "postgres" {
         image = "postgres:18.1"
         ports = ["postgres"]
         volumes = [
-          "/mnt/postgres:/var/lib/postgresql"
+          "/mnt/volumes/postgres:/var/lib/postgresql"
         ]
       }
 
