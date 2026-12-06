@@ -72,18 +72,18 @@ deploy-services:##........Deploy all Nomad job groups sequentially
 destroy-services:##......Destroy all Nomad services managed by Terraform
 	cd terraform/services && terraform destroy --auto-approve	
 
-.PHONY: build-base-%
-build-base-%:##..........Build the base image (build-base-debian | build-base-ubuntu)
-	cd packer/$*-base && packer build -var-file=../var.$*.pkrvars.hcl .
+.PHONY: build-base
+build-base:##..........Build the base image (build-base-debian | build-base-ubuntu)
+	cd packer/base && packer build -var-file=../var.pkrvars.hcl .
 
-.PHONY: build-manager-%
-build-manager-%:##.......Build the manager image (build-manager-debian | -ubuntu)
-	cd packer/manager && packer build -var-file=../var.$*.pkrvars.hcl .
+.PHONY: build-manager
+build-manager:##.......Build the manager image (build-manager-debian | -ubuntu)
+	cd packer/manager && packer build -var-file=../var.pkrvars.hcl .
 
-.PHONY: build-worker-%
-build-worker-%:##........Build the worker image (build-worker-debian | -ubuntu)
-	cd packer/worker && packer build -var-file=../var.$*.pkrvars.hcl .
+.PHONY: build-worker
+build-worker:##........Build the worker image (build-worker-debian | -ubuntu)
+	cd packer/worker && packer build -var-file=../var.pkrvars.hcl .
 
-.PHONY: build-all-%
-build-all-%:##...........Build base, manager and worker in order (build-all-debian | -ubuntu)
-	$(MAKE) build-base-$* build-manager-$* build-worker-$*
+.PHONY: build-all
+build-all:##...........Build base, manager and worker in order (build-all-debian | -ubuntu)
+	$(MAKE) build-base build-manager build-worker
