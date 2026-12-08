@@ -1,0 +1,9 @@
+POSTGRES_ADMIN_USER     : postgres
+POSTGRES_ADMIN_PASSWORD : ${jsonencode(postgres_password)}
+TWENTY_DB_NAME          : twenty
+TWENTY_DB_USER          : twenty
+TWENTY_DB_PASSWORD      : ${jsonencode(twenty_db_password)}
+PG_DATABASE_URL         : postgres://twenty:${urlencode(twenty_db_password)}@postgres.${tld}:5432/twenty
+REDIS_PASSWORD          : ${jsonencode(twenty_redis_password)}
+APP_SECRET              : ${twenty_app_secret}
+SERVER_URL              : https://twenty.${tld}
