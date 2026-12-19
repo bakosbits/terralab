@@ -24,7 +24,9 @@ job "twenty" {
       port = "http"
       tags = [
         "traefik.enable=true",
+        "traefik.http.routers.twenty.rule=Host(`crm.bakos.me`)",
         "traefik.http.routers.twenty.entrypoints=websecure",
+        "traefik.http.routers.twenty.middlewares=auth",        
       ]
 
       check {
