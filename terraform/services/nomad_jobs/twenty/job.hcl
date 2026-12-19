@@ -174,7 +174,7 @@ job "twenty" {
       driver = "docker"
 
       config {
-        image = "twentycrm/twenty:latest"
+        image = "twentycrm/twenty:v2.72.0"
         ports = ["http"]
         volumes = [
           "/mnt/volumes/twenty/storage:/app/packages/twenty-server/.local-storage"
@@ -186,6 +186,9 @@ job "twenty" {
         STORAGE_TYPE          = "local"
         DISABLE_DB_MIGRATIONS = "false"
         TZ                    = "${timezone}"
+        LOGIC_FUNCTION_TYPE                            = "LOCAL"
+        LOGIC_FUNCTION_LOCAL_MAX_CONCURRENT_EXECUTIONS = "2"
+        LOGIC_FUNCTION_LOCAL_MAX_OLD_SPACE_SIZE_MB     = "256"
       }
 
       resources {
@@ -214,7 +217,7 @@ job "twenty" {
       driver = "docker"
 
       config {
-        image   = "twentycrm/twenty:latest"
+        image = "twentycrm/twenty:v2.72.0"
         command = "yarn"
         args    = ["worker:prod"]
         volumes = [
@@ -227,6 +230,10 @@ job "twenty" {
         DISABLE_DB_MIGRATIONS          = "true"
         DISABLE_CRON_JOBS_REGISTRATION = "true"
         TZ                             = "${timezone}"
+        LOGIC_FUNCTION_TYPE                            = "LOCAL"
+        LOGIC_FUNCTION_LOCAL_MAX_CONCURRENT_EXECUTIONS = "2"
+        LOGIC_FUNCTION_LOCAL_MAX_OLD_SPACE_SIZE_MB     = "256"
+        
       }
 
       resources {
@@ -241,7 +248,7 @@ job "twenty" {
         {{- with nomadVar "nomad/jobs/twenty" }}
         PG_DATABASE_URL={{ .PG_DATABASE_URL }}
         APP_SECRET={{ .APP_SECRET }}
-        SERVER_URL={{ .SERVER_URL }}
+        SERVER_URL={{ .SERVER_URL }}       
         REDIS_URL=redis://:{{ .REDIS_PASSWORD | urlquery }}@{{ env "NOMAD_ADDR_redis" }}
         {{- end }}
         EOF

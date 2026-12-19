@@ -1,5 +1,5 @@
 # This resource reads volumes from volumes.auto.tfvars and
-# and creates volume resources to be used in Nomad jobs. Volumes can 
+# creates volume resources to be used in Nomad jobs. Volumes can 
 # be 1 of 2 types - csi or host. Defined by var.env.storage_type var. 
 # Currently the csi storage mode has only been tested with the RocketDuck 
 # NFS storage plugin. The host mode exposes dynamic volumes.

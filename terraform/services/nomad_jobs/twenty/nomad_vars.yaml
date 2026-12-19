@@ -7,3 +7,4 @@ PG_DATABASE_URL         : postgres://twenty:${urlencode(twenty_db_password)}@pos
 REDIS_PASSWORD          : ${jsonencode(twenty_redis_password)}
 APP_SECRET              : ${twenty_app_secret}
 SERVER_URL              : https://twenty.${tld}
+LOGIC_FUNCTION_TYPE     : LOCAL
